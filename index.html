@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Health Hunter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-anim" aria-hidden="true"></div>
+
+  <header id="hud" class="card">
+    <div class="left">
+      <button id="menuBtn" class="icon-btn" aria-label="فتح القائمة">☰</button>
+      <h1 class="app-title">Health Hunter</h1>
+    </div>
+    <div class="avatar-wrap">
+      <img id="avatar" src="avatars/weak.png" alt="avatar" onerror="this.classList.add('fallback'); this.src='';">
+    </div>
+    <div class="stats">
+      <div class="stat"><span>المستوى</span><strong id="level">1</strong></div>
+      <div class="stat"><span>الصحة</span><strong id="health">100</strong></div>
+      <div class="stat"><span>الخبرة</span><strong id="exp">0</strong></div>
+      <div class="stat"><span>الرتبة</span><strong id="rank">F</strong></div>
+      <div class="stat"><span>توقيت مصر</span><strong id="eg-date">—</strong></div>
+    </div>
+  </header>
+
+  <!-- Sidebar (hidden by default) -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <button id="closeSidebar" class="close-btn" aria-label="إغلاق">✕</button>
+    <nav class="side-links">
+      <button data-nav="assessment">🧪 التقييم الذكي</button>
+      <button data-nav="plan">🏋️‍♀️ الخطة اليومية</button>
+      <button data-nav="history">📖 السجل</button>
+      <button data-nav="settings">⚙️ الإعدادات</button>
+    </nav>
+    <footer class="side-footer">© Health Hunter</footer>
+  </aside>
+
+  <div id="scrim" class="scrim" hidden></div>
+
+  <!-- Sections -->
+  <main id="main" class="main">
+    <section id="assessment" class="section hidden">
+      <h2>التقييم الذكي</h2>
+      <form id="assessForm" class="grid-qs">
+        <label>القوة<input type="range" name="strength" min="1" max="5" value="3"></label>
+        <label>التحمل<input type="range" name="stamina" min="1" max="5" value="3"></label>
+        <label>المرونة<input type="range" name="flexibility" min="1" max="5" value="3"></label>
+        <label>الرشاقة<input type="range" name="agility" min="1" max="5" value="3"></label>
+        <label>التوازن<input type="range" name="balance" min="1" max="5" value="3"></label>
+        <label>القوة الأساسية<input type="range" name="core" min="1" max="5" value="3"></label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary">احسب التقييم وولِّد الخطة</button>
+        </div>
+      </form>
+      <div id="assessResult" class="result"></div>
+    </section>
+
+    <section id="plan" class="section hidden">
+      <h2>الخطة اليومية</h2>
+      <div class="muted">النافذة اليومية تظهر تلقائيًا بعد التقييم أو عند بداية اليوم.</div>
+      <ul id="tasks" class="tasks"></ul>
+    </section>
+
+    <section id="history" class="section hidden">
+      <h2>السجل</h2>
+      <ul id="assessHistory" class="history"></ul>
+    </section>
+
+    <section id="settings" class="section hidden">
+      <h2>الإعدادات</h2>
+      <label>اسم اللاعب: <input id="playerName" type="text"></label>
+      <div class="settings-actions">
+        <button id="exportBtn" class="icon-btn">⬇️ تصدير</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none">
+        <button id="importBtn" class="icon-btn">⬆️ استيراد بياناتي</button>
+        <input id="guestFile" type="file" accept="application/json" style="display:none">
+        <button id="importGuestBtn" class="icon-btn">👤 استيراد كضيف</button>
+        <button id="shareWhats" class="icon-btn">🔗 مشاركة واتساب</button>
+        <button id="resetBtn" class="icon-btn danger">♻️ إعادة تعيين</button>
+      </div>
+      <div id="guestNotice" class="muted"></div>
+    </section>
+  </main>
+
+  <!-- Daily popup (Solo-like) -->
+  <div id="dailyPopup" class="daily-popup hidden" role="dialog" aria-modal="true">
+    <div class="popup-content">
+      <header class="popup-head">
+        <h3>مهام اليوم</h3>
+        <button id="closeDaily" class="icon-btn">✕</button>
+      </header>
+      <ul id="dailyList" class="tasks"></ul>
+      <div class="popup-actions">
+        <button id="dailyDismiss" class="primary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
